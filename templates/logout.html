@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Has cerrado sesión - Adakademy{% endblock %}
+{% block page_title %}Sesión cerrada{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <p>Has cerrado sesión correctamente. Gracias por visitar Adakademy.</p>
+    <a class="button" href="{% url 'post-list' %}">Volver al inicio</a>
+    <a class="button button-secondary" href="{% url 'login' %}">Iniciar sesión de nuevo</a>
+</section>
+{% endblock %}

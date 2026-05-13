@@ -54,7 +54,7 @@ class CustomLoginView(LoginView):
 
 
 class CustomLogoutView(LogoutView):
-    next_page = reverse_lazy('post-list')
+    template_name = 'logout.html'
 
 
 class RegisterView(FormView):
