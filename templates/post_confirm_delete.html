@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar artículo - Adakademy{% endblock %}
+{% block page_title %}Eliminar artículo{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <p>¿Estás seguro que deseas eliminar el artículo "<strong>{{ object.title }}</strong>"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="button button-danger" type="submit">Eliminar</button>
+        <a class="button button-secondary" href="{% url 'post-detail' object.pk %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

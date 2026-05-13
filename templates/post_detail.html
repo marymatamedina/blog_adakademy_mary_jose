@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.title }} - Adakademy{% endblock %}
+{% block page_title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<article class="single-post">
+    <div class="post-header">
+        <p class="post-meta">Escrito por {{ object.author.username }} · {{ object.created_at|date:'d M Y H:i' }}</p>
+    </div>
+    <div class="post-body">
+        <p>{{ object.content|linebreaks }}</p>
+    </div>
+
+    <div class="post-actions">
+        <a class="button button-secondary" href="{% url 'post-list' %}">Volver</a>
+        {% if user == object.author %}
+        <a class="button" href="{% url 'post-update' object.pk %}">Editar</a>
+        <a class="button button-danger" href="{% url 'post-delete' object.pk %}">Eliminar</a>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}

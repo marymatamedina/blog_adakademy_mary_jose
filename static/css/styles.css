@@ -1,0 +1,251 @@
+:root {
+    --bg: #f7f5ff;
+    --surface: #ffffff;
+    --surface-muted: #f2effb;
+    --text: #1b1b1f;
+    --text-muted: #5a526e;
+    --border: #ded7ec;
+    --primary: #732487;
+    --primary-contrast: #ffffff;
+    --danger: #d32f2f;
+}
+
+.dark {
+    --bg: #121217;
+    --surface: #1d1d28;
+    --surface-muted: #252533;
+    --text: #f2f2f8;
+    --text-muted: #b8b4cc;
+    --border: #3c3a4c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+}
+
+.site-brand a {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.site-nav a,
+.theme-toggle {
+    border-radius: 999px;
+    padding: 0.65rem 1rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.site-nav a:hover,
+.theme-toggle:hover {
+    background: var(--surface-muted);
+}
+
+.theme-toggle {
+    cursor: pointer;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    border-color: var(--primary);
+}
+
+.page-content {
+    padding: 6rem 1.25rem 2rem;
+}
+
+.page-intro {
+    padding: 2rem 0 1rem;
+    background: transparent;
+    text-align: center;
+}
+
+.page-intro h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.subtitle {
+    margin: 0.75rem auto 0;
+    max-width: 48rem;
+    color: var(--text-muted);
+}
+
+.container {
+    width: min(1100px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.grid-list {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.card,
+.form-card,
+.single-post {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 14px 40px rgba(115, 36, 135, 0.08);
+}
+
+.card h2,
+.single-post h2 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+.post-card-header {
+    margin-bottom: 1rem;
+}
+
+.post-meta {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0.5rem 0 0;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.button:hover {
+    opacity: 0.92;
+}
+
+.button-secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.button-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.form-group {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-muted);
+    color: var(--text);
+    padding: 0.95rem 1rem;
+    font: inherit;
+}
+
+.form-group textarea {
+    min-height: 220px;
+    resize: vertical;
+}
+
+.form-note {
+    margin-top: 1rem;
+    color: var(--text-muted);
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+    color: var(--text-muted);
+}
+
+.post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.site-footer {
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+@media (min-width: 720px) {
+    .grid-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-nav {
+        gap: 1rem;
+    }
+
+    .page-content {
+        padding-top: 7rem;
+    }
+}
